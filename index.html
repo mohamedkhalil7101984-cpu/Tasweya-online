@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مكتب تسوية المنازعات - بني سويف</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#13294B;font-family:Tahoma;-webkit-user-select:none;user-select:none}
+.top{text-align:center;padding:18px 15px 8px}
+.logoCircle{width:115px;height:115px;margin:0 auto;background:#FFF8E1;border-radius:50%;border:3px solid #D9B45B;display:flex;align-items:center;justify-content:center;font-size:68px}
+.top h1{color:#E8C766;font-size:22px;margin:10px 0 2px}
+.top h2{color:#E8C766;font-size:16px;margin:0}
+.card{background:#FFF8E1;border-radius:28px 28px 0 0;padding:20px 18px;border-top:3px solid #D9B45B}
+.card h3{color:#13294B;font-size:24px;text-align:center;margin:0 0 14px}
+.field{display:flex;align-items:center;gap:10px;border:2px solid #D9B45B;border-radius:14px;padding:0 14px;margin-bottom:12px;background:#fff}
+.field input{flex:1;border:none;outline:none;padding:15px 0;font-size:16px;background:transparent}
+.field svg{width:23px;height:23px;color:#555}
+.eyeBtn{border:none;background:none;padding:5px;cursor:pointer}
+.eyeBtn svg{width:26px;height:26px;color:#777}
+button.main{width:100%;padding:15px;background:#13294B;color:#E8C766;border:2px solid #D9B45B;border-radius:14px;font-size:20px;font-weight:bold}
+.remember{display:flex;align-items:center;gap:8px;font-size:14px;margin:4px 0 10px}
+.remember input{width:20px;height:20px;accent-color:#D9B45B}
+.mainPage{display:none;background:#F2F2F2;min-height:100vh;padding:12px}
+.accessWrap{text-align:center;margin-bottom:10px}
+.access{display:inline-block;background:linear-gradient(180deg,#FFE88A,#D9B45B);color:#000;border-radius:999px;padding:7px 16px;font-weight:bold;font-size:14px;border:2px solid #D9B45B}
+.pageTitle{background:#13294B;color:#E8C766;border:2px solid #D9B45B;border-radius:14px;padding:13px;text-align:center;font-size:20px;font-weight:bold;margin-bottom:10px}
+.tabs{display:flex;gap:8px;margin-bottom:10px}
+.tabs button{flex:1;padding:12px;border:2px solid #D9B45B;border-radius:14px;background:#FFF8E1;font-weight:bold;color:#13294B}
+.tabs button.active{background:#13294B;color:#E8C766}
+.box{background:#FFF8E1;border:2px solid #D9B45B;border-radius:18px;padding:14px}
+.f{display:flex;align-items:center;gap:8px;border:2px solid #D9B45B;border-radius:12px;padding:0 10px;margin-bottom:9px;background:#fff}
+.f span{font-size:15px;white-space:nowrap;color:#13294B;font-weight:bold}
+.f input,.f select{flex:1;border:none;outline:none;padding:13px 0;font-size:15px;font-family:Tahoma;background:#fff;color:#000}
+.fBig{display:flex;gap:8px;border:2px solid #D9B45B;border-radius:12px;padding:10px;margin-bottom:9px;background:#fff}
+.fBig span{font-size:15px;white-space:nowrap;color:#13294B;font-weight:bold;padding-top:4px}
+.fBig textarea{flex:1;border:none;outline:none;font-size:15px;font-family:Tahoma;background:#fff;min-height:90px;resize:vertical}
+.icons{display:flex;gap:10px;margin-top:16px}
+.icons button{flex:1;border-radius:12px;padding:15px 6px;cursor:pointer;font-size:16px;font-weight:bold;border:2px solid #D9B45B}
+.icons button.save{background:#13294B;color:#E8C766}
+.icons button.edit{background:#0B3D1A;color:#E8C766}
+.icons button.del{background:#6B0000;color:#E8C766}
+.icons button:disabled{opacity:.4;cursor:not-allowed}
+.popup{display:none;background:#FFF8E1;border:2px solid #D9B45B;border-radius:14px;padding:12px;margin-top:12px}
+.popup input{width:100%;padding:12px;border:2px solid #D9B45B;border-radius:10px;margin:8px 0;font-size:16px;text-align:center;background:#fff}
+.popup button{width:100%;padding:12px;border:2px solid #D9B45B;border-radius:10px;font-weight:bold;font-size:16px;margin-top:6px}
+table{width:100%;border-collapse:collapse;font-size:12px;min-width:1250px}
+th,td{border:1.5px solid #D9B45B;padding:7px;text-align:center}
+th{background:#13294B;color:#E8C766;white-space:nowrap}
+td input,td select,td textarea{width:100%;border:none;outline:none;background:transparent;font-family:Tahoma;font-size:12px;text-align:center;padding:6px 2px;cursor:pointer}
+td textarea{min-height:35px;resize:vertical}
+.row-blue{background:#D6EAF8 !important}
+.row-green{background:#D5F5E3 !important}
+.row-red{background:#FADBD8 !important}
+.row-brown{background:#6B3A12 !important}
+.row-brown td, .row-brown td input, .row-brown td select, .row-brown td textarea{color:#fff !important}
+.row-brown td input::placeholder{color:#E8D5B5}
+tr.selectedRow{background:#FFE88A !important;outline:3px solid #D9B45B}
+tr.selectedRow td{border-color:#B8962E !important}
+tr.selectedRow td input,tr.selectedRow td select,tr.selectedRow td textarea{color:#000 !important;font-weight:bold}
+td.firstCell{cursor:pointer;font-weight:bold;min-width:55px;touch-action:none}
+.toolBar{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;align-items:center}
+.toolBar button{padding:11px 16px;border-radius:12px;font-weight:bold;font-size:14px;cursor:pointer;border:2px solid #D9B45B}
+.toolBar button:disabled{opacity:.4;cursor:not-allowed}
+#selectedInfo{font-size:13px;font-weight:bold;color:#6B0000;display:none}
+#addRowInfo{font-size:13px;font-weight:bold;color:#0B3D1A;display:none}
+#cancelSelectBtn{display:none;background:#fff;color:#13294B}
+.cellModal{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.55);z-index:999;align-items:center;justify-content:center;padding:16px}
+.cellModal.show{display:flex}
+.cellBox{background:#FFF8E1;border:3px solid #D9B45B;border-radius:18px;width:100%;max-width:560px;padding:16px;max-height:90vh;overflow:auto}
+.cellBox h3{margin:0 0 10px;text-align:center;color:#13294B;font-size:18px}
+.cellBox textarea,.cellBox input,.cellBox select{width:100%;padding:14px;border:2px solid #D9B45B;border-radius:12px;font-family:Tahoma;font-size:16px;background:#fff;min-height:120px}
+.cellBox input,.cellBox select{min-height:0}
+.cellBtns{display:flex;gap:8px;margin-top:10px}
+.cellBtns button{flex:1;padding:13px;border-radius:12px;font-weight:bold;font-size:16px;cursor:pointer;border:2px solid #D9B45B}
+.addColModal{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.55);z-index:999;align-items:center;justify-content:center;padding:16px}
+.addColModal.show{display:flex}
+.statTop{display:flex;gap:10px;align-items:stretch;margin-bottom:10px;flex-wrap:wrap}
+.statTopLeft{display:flex;flex-direction:column;gap:6px}
+.statSelect{display:flex;align-items:center;gap:0;border:2px solid #D9B45B;border-radius:4px;overflow:hidden;background:#fff}
+.statSelect span{padding:8px 10px;font-weight:bold;font-size:14px;min-width:55px;text-align:center}
+.statSelect select{border:none;outline:none;padding:8px;font-family:Tahoma;font-weight:bold;font-size:15px;min-width:90px;text-align:center}
+.statMonth span{background:#FF6B35;color:#fff}
+.statYear span{background:#1E90D6;color:#fff}
+.statTitleBar{background:#C0392B;color:#fff;text-align:center;font-weight:bold;padding:8px;font-size:15px;border:2px solid #D9B45B;flex:1;display:flex;align-items:center;justify-content:center}
+.statYellow{display:flex;justify-content:flex-end;margin-bottom:10px;border:2px solid #D9B45B}
+.statYellow div{display:flex;align-items:center}
+.statYellow .yLabel{background:#FFE600;padding:8px 12px;font-weight:bold;font-size:14px;border-left:2px solid #D9B45B}
+.statYellow .yVal{background:#7ED321;padding:8px 16px;font-weight:bold;font-size:16px;min-width:60px;text-align:center}
+.statTableWrap{overflow-x:auto;border:2px solid #D9B45B;background:#FFF8E1;margin-bottom:12px}
+.statTable{width:100%;border-collapse:collapse;min-width:1300px}
+.statTable th{background:#13294B;color:#E8C766;font-size:12px;padding:10px 4px;border:1.5px solid #D9B45B;white-space:normal;line-height:1.3}
+.statTable td{background:#6B3A12;color:#fff;font-size:16px;font-weight:bold;padding:12px 4px;border:1.5px solid #D9B45B;text-align:center}
+.statTable .groupHead{background:#FFF8E1;color:#13294B;font-size:13px;padding:8px;border:1.5px solid #D9B45B}
+.statSmallWrap{display:flex;gap:12px;margin-bottom:12px;flex-wrap:wrap;align-items:flex-start}
+.statSmall{border:2px solid #D9B45B;background:#FFF8E1;overflow-x:auto}
+.statSmall.leftTable{flex:1;min-width:600px}
+.statSmall.rightTable{flex:0 0 380px}
+.statSmall table{width:100%;border-collapse:collapse;min-width:0}
+.statSmall th{background:#13294B;color:#E8C766;font-size:12px;padding:10px 4px;border:1.5px solid #D9B45B;white-space:normal;line-height:1.3}
+.statSmall td{background:#6B3A12;color:#fff;font-size:16px;font-weight:bold;padding:12px 4px;border:1.5px solid #D9B45B;text-align:center}
+.statSmall .groupHead{background:#FFF8E1;color:#13294B;font-size:13px;padding:8px;border:1.5px solid #D9B45B}
+.permRow{display:flex;align-items:center;gap:8px;padding:9px;border:2px solid #D9B45B;border-radius:10px;margin-bottom:8px;background:#fff}
+.permRow input{width:22px;height:22px;accent-color:#13294B}
+.permRow span{font-weight:bold;font-size:14px}
+.userRow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px;border:2px solid #D9B45B;border-radius:10px;margin-bottom:8px;background:#fff}
+.userRow b{font-size:14px}
+.userRow small{color:#666;display:block}
+.userRow button{padding:8px 12px;border-radius:8px;font-weight:bold;cursor:pointer;border:2px solid #D9B45B}
+.syncBar{text-align:center;font-size:12px;font-weight:bold;padding:6px;border-radius:10px;margin-bottom:10px;background:#D5F5E3;color:#0B3D1A;border:2px solid #D9B45B}
+</style>
+</head>
+<body>
+<div id="login">
+<div class="top"><div class="logoCircle">⚖️</div><h1>مكتب تسوية المنازعات الاسرية</h1><h2>مركز بني سويف</h2></div>
+<div class="card"><h3>تسجيل الدخول</h3>
+<form onsubmit="login();return false;" autocomplete="on">
+<div class="field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"/></svg><input id="user" placeholder="اسم المستخدم" autocomplete="username" list="usersList"></div>
+<datalist id="usersList"></datalist>
+<div class="field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><input id="pass" type="password" placeholder="كلمة المرور" autocomplete="current-password"><button class="eyeBtn" onclick="togglePass()" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+<label class="remember"><input type="checkbox" id="remember" checked> حفظ الدخول على هذا الموبايل</label>
+<button class="main" type="submit">تسجيل الدخول</button></form><p id="msg" style="color:red;text-align:center"></p></div></div>
+<div id="mainPage" class="mainPage">
+<div class="accessWrap"><div class="access" id="accessLabel">لديك صلاحية كاملة - Mohamed Khalil</div></div>
+<div id="syncStatus" class="syncBar">🔄 جاري الاتصال بقاعدة البيانات...</div>
+<div style="display:flex;gap:8px;margin-bottom:10px">
+<button id="manageUsersBtn" onclick="openUsers()" style="flex:1;padding:11px;border-radius:12px;font-weight:bold;cursor:pointer;background:#6B3A12;color:#fff;border:2px solid #D9B45B;display:none">👥 إدارة الموظفين والصلاحيات</button>
+</div>
+<div class="pageTitle">نموذج ادخال البيانات</div>
+<div class="tabs"><button type="button" id="tab1" class="active" onclick="showTab(1)">إدخال بيانات</button><button type="button" id="tab2" onclick="showTab(2)">جدول القيد</button><button type="button" id="tab3" onclick="showTab(3)">الإحصائية</button></div>
+<div id="box1" class="box">
+<div class="f"><span>🔍 بحث</span><input id="searchNameInput" placeholder="بالاسم أو بالرقم" onclick="goSearchName()" oninput="searchLive()"></div>
+<div class="f"><span>🔢 رقم الطلب</span><input id="num" readonly></div>
+<div class="f"><span>📅 تاريخ القيد</span><input id="date" type="date" onchange="calc14()"></div>
+<div class="f"><span>👨 الطرف الأول</span><input id="p1"></div>
+<div class="f"><span>👩 الطرف الثاني</span><input id="p2"></div>
+<div class="f"><span>⚖️ نوع النزاع</span><select id="type"><option value="">-- اختار --</option><option>النفقات والاجور</option><option>التطليق</option><option>الخلع</option><option>الحضانة والحفظ والضم</option><option>الرؤيه</option><option>الطاعة والاعتراض عليها</option><option>اثبات زواج</option><option>اثبات طلاق</option><option>الحبس</option><option>المتعة</option><option>المهر والجهاز</option><option>التوثيق</option><option>دعاوى اخرى</option></select></div>
+<div class="fBig"><span>✍️ موضوع النزاع</span><textarea id="subject" placeholder="اكتب موضوع النزاع بالتفصيل..."></textarea></div>
+<div class="f"><span>👥 الحضور</span><select id="attend"><option value="">-- اختار --</option><option>وكيل</option><option>بشخصه</option></select></div>
+<div class="f"><span>📆 الإجراءات</span><input id="proc" readonly></div>
+<div class="f"><span>✅ ما تم في النزاع</span><select id="result"><option value="">-- اختار --</option><option>حفظ</option><option>صلح</option><option>مؤجل</option></select></div>
+<div class="f"><span>📝 الملاحظات</span><select id="notes"><option value="">-- اختار --</option><option>حفظ</option><option>صلح</option></select></div>
+<div class="f"><span>📤 تم الإرسال للمحكمة لجلسة</span><input id="sentDate" type="date"></div>
+<div class="f"><span>⚖️ رقم القضية</span><input id="caseNum" placeholder="اكتب رقم القضية اللي جاي من المحكمة"></div>
+<div class="icons">
+<button type="button" class="save" id="saveBtn" onclick="saveData()">حفظ البيانات</button>
+<button type="button" class="edit" id="editBtn" onclick="handleEditBtn()">تعديل</button>
+<button type="button" class="del" id="delBtn" onclick="openDelete()">حذف</button>
+</div>
+<div id="editBox" class="popup"><b>تعديل - ادخل الرقم المراد تعديله</b><input id="editNum" placeholder="اكتب رقم الطلب" inputmode="numeric"><button type="button" onclick="loadForEdit()" style="background:#13294B;color:#fff">عرض البيانات في النموذج</button><button type="button" onclick="cancelEdit()" style="background:#eee">إلغاء</button><p id="editMsg" style="text-align:center;color:green"></p></div>
+<div id="deleteBox" class="popup"><b>حذف - ادخل الرقم المراد حذفه</b><input id="delNum" placeholder="اكتب رقم الطلب" inputmode="numeric"><button type="button" onclick="loadForDelete()" style="background:#13294B;color:#fff">عرض البيانات في النموذج</button><button type="button" onclick="confirmDelete()" style="background:#6B0000;color:#E8C766">تأكيد الحذف</button><button type="button" onclick="cancelDelete()" style="background:#eee">إلغاء</button><p id="delMsg" style="text-align:center;color:red"></p></div>
+<p id="saveMsg" style="text-align:center;color:green"></p>
+</div>
+<div id="box2" class="box" style="display:none">
+<input id="filterName" placeholder="بحث في الجدول - بالاسم أو بالرقم..." oninput="loadData()" style="width:100%;padding:12px;border:2px solid #D9B45B;border-radius:12px;margin-bottom:10px;background:#fff">
+<div class="toolBar">
+<button id="addRowBtn" onclick="addRow()" style="background:#13294B;color:#E8C766">+ إضافة صف</button>
+<button id="addColBtn" onclick="openAddCol()" style="background:#0B3D1A;color:#E8C766">+ إضافة عمود</button>
+<button id="delSelectedBtn" onclick="deleteSelected()" style="background:#6B0000;color:#E8C766">حذف</button>
+<button id="cancelSelectBtn" onclick="cancelSelection()">↩ رجوع - إلغاء التحديد</button>
+<span id="selectedInfo"></span><span id="addRowInfo"></span>
+</div>
+<div style="overflow-x:auto"><table><thead><tr id="theadRow"></tr></thead><tbody id="tbody"></tbody></table></div>
+</div>
+<div id="box3" class="box" style="display:none">
+<div class="statTop"><div class="statTopLeft"><div class="statSelect statMonth"><span>الشهر</span><select id="statMonth" onchange="renderStats()"></select></div><div class="statSelect statYear"><span>السنة</span><select id="statYear" onchange="renderStats()"></select></div></div><div class="statTitleBar">مكتب تسوية المنازعات الأسرية مركز بني سويف</div></div>
+<div class="statYellow"><div><span class="yLabel">عدد الطلبات الجديدة المقدمة خلال الشهر</span><span class="yVal" id="statNewCount">0</span></div></div>
+<div class="statTableWrap"><table class="statTable"><tr><td colspan="8" class="groupHead">بيان احصائي</td><td colspan="13" class="groupHead">انواع القضايا</td></tr><tr><th>مقدم</th><th>مؤجل</th><th>ما فصل فيه</th><th>العدد الفعلي لحضور الاطراف</th><th>ما انتهى صلحا</th><th>حفظ</th><th>نسبة الصلح</th><th>نسبة الفصل</th><th>النفقات والاجور</th><th>التطليق</th><th>الخلع</th><th>الحضانة والحفظ والضم</th><th>الرؤية</th><th>الطاعة والاعتراض عليها</th><th>اثبات زواج</th><th>اثبات طلاق</th><th>الحبس</th><th>المتعة</th><th>المهر والجهاز</th><th>التوثيق</th><th>دعاوى اخرى</th></tr><tr id="statRow"><td colspan="21">اختار الشهر والسنة</td></tr></table></div>
+<div class="statSmallWrap"><div class="statSmall rightTable"><table><tr><td colspan="4" class="groupHead">الطلبات المقدمة</td></tr><tr><th>عدد الطلبات التى حضر فيها الخصوم باشخاصهم</th><th>عدد الطلبات التى حضر فيها الخصوم بوكلاء</th><th>عدد الطلبات التى انتهت صلحا بوكلاء</th><th>عدد الطلبات التى انتهت صلحا باشخاصهم</th></tr><tr><td id="s1">0</td><td id="s2">0</td><td id="s3">0</td><td id="s4">0</td></tr></table></div><div class="statSmall leftTable"><table><tr><td colspan="13" class="groupHead">انواع قضايا الصلح</td></tr><tr><th>النفقات والاجور</th><th>التطليق</th><th>الخلع</th><th>الحضانة والحفظ والضم</th><th>الرؤية</th><th>الطاعة والاعتراض عليها</th><th>اثبات زواج</th><th>اثبات طلاق</th><th>الحبس</th><th>المتعة</th><th>المهر والجهاز</th><th>التوثيق</th><th>دعاوى اخرى</th></tr><tr><td id="sulh-0">0</td><td id="sulh-1">0</td><td id="sulh-2">0</td><td id="sulh-3">0</td><td id="sulh-4">0</td><td id="sulh-5">0</td><td id="sulh-6">0</td><td id="sulh-7">0</td><td id="sulh-8">0</td><td id="sulh-9">0</td><td id="sulh-10">0</td><td id="sulh-11">0</td><td id="sulh-12">0</td></tr></table></div></div>
+<button type="button" class="main" onclick="logout()" style="margin-top:12px">تسجيل خروج</button>
+</div>
+</div>
+<div id="cellModal" class="cellModal" onclick="if(event.target==this) closeCell()"><div class="cellBox"><h3 id="cellTitle">عرض الخانة</h3><div id="cellInputWrap"></div><div class="cellBtns"><button onclick="saveCell()" style="background:#13294B;color:#E8C766">حفظ التعديل</button><button onclick="closeCell()" style="background:#eee">إغلاق</button></div></div></div>
+<div id="addColModal" class="addColModal" onclick="if(event.target==this) closeAddCol()"><div class="cellBox"><h3>إضافة عمود جديد</h3><input id="newColName" placeholder="اكتب اسم العمود الجديد - مثال: ملاحظة تانية" style="min-height:0"><select id="newColType" style="min-height:0;margin-top:10px"><option value="text">نص - كتابة</option><option value="date">تاريخ</option><option value="select">قائمة - حفظ / صلح / مؤجل</option></select><div class="cellBtns"><button onclick="confirmAddCol()" style="background:#0B3D1A;color:#E8C766">إضافة العمود</button><button onclick="closeAddCol()" style="background:#eee">إلغاء</button></div></div></div>
+<div id="usersModal" class="cellModal" onclick="if(event.target==this) closeUsers()"><div class="cellBox"><h3>👥 إدارة الموظفين والصلاحيات</h3><div style="background:#fff;padding:12px;border:2px solid #D9B45B;border-radius:12px;margin-bottom:10px"><b>إضافة موظف جديد</b><input id="newUserName" placeholder="اسم المستخدم - مثال: Ahmed Ali" style="min-height:0;margin-top:8px"><input id="newUserPass" placeholder="كلمة السر" style="min-height:0;margin-top:8px"><label style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="newUserIsAdmin" style="width:20px;height:20px;accent-color:#13294B"> مدير - ليه كل الصلاحيات ويقدر يضيف موظفين</label><div style="margin-top:10px"><label class="permRow"><input type="checkbox" id="perm_add" checked><span>إدخال بيانات - يقدر يحفظ</span></label><label class="permRow"><input type="checkbox" id="perm_edit" checked><span>تعديل</span></label><label class="permRow"><input type="checkbox" id="perm_del"><span>حذف</span></label><label class="permRow"><input type="checkbox" id="perm_table" checked><span>جدول القيد - يشوف الجدول</span></label><label class="permRow"><input type="checkbox" id="perm_addRow" checked><span>إضافة صف</span></label><label class="permRow"><input type="checkbox" id="perm_addCol"><span>إضافة عمود</span></label><label class="permRow"><input type="checkbox" id="perm_stats" checked><span>الإحصائية</span></label></div><button onclick="addUser()" style="width:100%;padding:12px;border-radius:10px;background:#13294B;color:#E8C766;font-weight:bold;border:2px solid #D9B45B;margin-top:8px;cursor:pointer">+ إضافة الموظف</button><p id="addUserMsg" style="text-align:center;color:green"></p></div><div id="usersListBox"></div><div class="cellBtns"><button onclick="closeUsers()" style="background:#eee">إغلاق</button></div></div></div>
+<script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-database-compat.js"></script>
+<script>
+const firebaseConfig={apiKey:"AIzaSyBCUjuVKTQEN3CDFRZIQ8z1pq8ROB6cP5o",authDomain:"tasweya-cb4cb.firebaseapp.com",databaseURL:"https://tasweya-cb4cb-default-rtdb.firebaseio.com",projectId:"tasweya-cb4cb",storageBucket:"tasweya-cb4cb.firebasestorage.app",messagingSenderId:"320997149395",appId:"1:320997149395:web:6e558f2ffc0c0d7a256226",measurementId:"G-71YRLLTY16"};
+let db=null;try{firebase.initializeApp(firebaseConfig);db=firebase.database();}catch(e){}
+let cloudCases=null,cloudUsers=null,cloudCols=null,cloudReady=false;
+function persistCases(){localStorage.setItem('cases',JSON.stringify(getData()));if(db) db.ref('tasweya/cases').set(getData());}
+function persistUsers(){localStorage.setItem('appUsers',JSON.stringify(getUsers()));if(db) db.ref('tasweya/users').set(getUsers());}
+function persistCols(){localStorage.setItem('customCols',JSON.stringify(getCustomCols()));if(db) db.ref('tasweya/customCols').set(getCustomCols());}
+function startCloud(){
+if(!db){document.getElementById('syncStatus').innerText='⚠️ شغال على الموبايل بس - مش مربوط';return;}
+db.ref('tasweya').on('value',snap=>{
+let v=snap.val()||{};
+if(v.cases) {cloudCases=v.cases;localStorage.setItem('cases',JSON.stringify(v.cases));}
+if(v.users) {cloudUsers=v.users;localStorage.setItem('appUsers',JSON.stringify(v.users));}
+if(v.customCols) {cloudCols=v.customCols;localStorage.setItem('customCols',JSON.stringify(v.customCols));}
+cloudReady=true;
+document.getElementById('syncStatus').innerText='✅ متصل - البيانات بتتحدث تلقائي عند الكل';
+if(isMainVisible){loadData();setNextNum();refreshUserDatalist();applyPerms();}
+});
+}
+let show=false, editModeNum=null, curCell={num:'',field:'',title:'',kind:'',isCustom:false,colId:''};
+let selectedNums=new Set();let pressTimer=null;let currentTab=1;let isMainVisible=false;let currentUser=null;
+const TYPES=["النفقات والاجور","التطليق","الخلع","الحضانة والحفظ والضم","الرؤيه","الطاعة والاعتراض عليها","اثبات زواج","اثبات طلاق","الحبس","المتعة","المهر والجهاز","التوثيق","دعاوى اخرى"];
+const TYPES_STAT=["النفقات والاجور","التطليق","الخلع","الحضانة والحفظ والضم","الرؤية","الطاعة والاعتراض عليها","اثبات زواج","اثبات طلاق","الحبس","المتعة","المهر والجهاز","التوثيق","دعاوى اخرى"];
+function getUsers(){if(cloudUsers) return cloudUsers;let u=JSON.parse(localStorage.getItem('appUsers')||'null');if(!u){u=[{user:'Mohamed Khalil',pass:'231088',isAdmin:true,perms:{add:true,edit:true,del:true,table:true,addRow:true,addCol:true,stats:true}}];localStorage.setItem('appUsers',JSON.stringify(u));if(db) db.ref('tasweya/users').set(u);}return u;}
+function saveUsers(u){cloudUsers=u;persistUsers();}
+function refreshUserDatalist(){let dl=document.getElementById('usersList');dl.innerHTML='';getUsers().forEach(u=>{let o=document.createElement('option');o.value=u.user;dl.appendChild(o);});}
+function hasPerm(k){if(!currentUser) return false;if(currentUser.isAdmin) return true;return !!(currentUser.perms && currentUser.perms[k]);}
+function applyPerms(){if(!currentUser) return;document.getElementById('accessLabel').innerText=(currentUser.isAdmin?'لديك صلاحية كاملة - مدير - ':'صلاحيات محددة - ')+currentUser.user;document.getElementById('manageUsersBtn').style.display=currentUser.isAdmin?'block':'none';document.getElementById('saveBtn').disabled=!hasPerm('add') && !hasPerm('edit');document.getElementById('editBtn').disabled=!hasPerm('edit');document.getElementById('delBtn').disabled=!hasPerm('del');document.getElementById('tab2').style.display=hasPerm('table')?'block':'none';document.getElementById('tab3').style.display=hasPerm('stats')?'block':'none';document.getElementById('addRowBtn').disabled=!hasPerm('addRow');document.getElementById('addColBtn').disabled=!hasPerm('addCol');document.getElementById('delSelectedBtn').disabled=!hasPerm('del');if(!hasPerm('table') && currentTab==2){showTabInternal(1);currentTab=1;}if(!hasPerm('stats') && currentTab==3){showTabInternal(1);currentTab=1;}}
+function openUsers(){if(!currentUser || !currentUser.isAdmin){return;}document.getElementById('newUserName').value='';document.getElementById('newUserPass').value='';document.getElementById('newUserIsAdmin').checked=false;document.getElementById('addUserMsg').innerText='';renderUsersList();document.getElementById('usersModal').classList.add('show');}
+function closeUsers(){document.getElementById('usersModal').classList.remove('show');}
+function renderUsersList(){let box=document.getElementById('usersListBox');let users=getUsers();let html='<b>الموظفين الحاليين:</b>';users.forEach((u,i)=>{let permsTxt=u.isAdmin?'مدير - كل الصلاحيات':Object.keys(u.perms||{}).filter(k=>u.perms[k]).map(k=>{let map={add:'إدخال',edit:'تعديل',del:'حذف',table:'جدول',addRow:'إضافة صف',addCol:'إضافة عمود',stats:'إحصائية'};return map[k]||k;}).join(' ، ')||'مفيش صلاحيات';html+=`<div class="userRow"><div><b>${u.user}</b><small>${permsTxt}</small></div><div style="display:flex;gap:6px">${u.user!='Mohamed Khalil'?`<button onclick="deleteUser(${i})" style="background:#6B0000;color:#E8C766">حذف</button>`:''}</div></div>`;});box.innerHTML=html;}
+function addUser(){let name=document.getElementById('newUserName').value.trim();let pass=document.getElementById('newUserPass').value.trim();if(!name || !pass){document.getElementById('addUserMsg').innerText='اكتب اسم المستخدم وكلمة السر';return;}let users=getUsers();if(users.some(u=>u.user==name)){document.getElementById('addUserMsg').innerText='الاسم ده موجود قبل كده';return;}let isAdmin=document.getElementById('newUserIsAdmin').checked;let perms={add:document.getElementById('perm_add').checked,edit:document.getElementById('perm_edit').checked,del:document.getElementById('perm_del').checked,table:document.getElementById('perm_table').checked,addRow:document.getElementById('perm_addRow').checked,addCol:document.getElementById('perm_addCol').checked,stats:document.getElementById('perm_stats').checked};if(isAdmin) perms={add:true,edit:true,del:true,table:true,addRow:true,addCol:true,stats:true};users.push({user:name,pass:pass,isAdmin:isAdmin,perms:perms});saveUsers(users);refreshUserDatalist();renderUsersList();document.getElementById('addUserMsg').innerText='تم إضافة '+name+' بنجاح ✅';document.getElementById('newUserName').value='';document.getElementById('newUserPass').value='';}
+function deleteUser(idx){let users=getUsers();if(users[idx].user=='Mohamed Khalil') return;users.splice(idx,1);saveUsers(users);refreshUserDatalist();renderUsersList();}
+function togglePass(){let p=document.getElementById('pass');show=!show;p.type=show?'text':'password';}
+function login(){let u=document.getElementById('user').value.trim();let p=document.getElementById('pass').value.trim();let found=getUsers().find(x=>x.user==u && x.pass==p);if(found){currentUser=found;if(document.getElementById('remember').checked){localStorage.setItem('savedUser',u);localStorage.setItem('savedPass',p);}else{localStorage.removeItem('savedUser');localStorage.removeItem('savedPass');}document.getElementById('login').style.display='none';document.getElementById('mainPage').style.display='block';isMainVisible=true;currentTab=1;showTabInternal(1);loadData();setNextNum();initStatSelectors();applyPerms();startCloud();try{history.pushState({page:'main',tab:1},'',location.href);}catch(e){}}else{document.getElementById('msg').innerText='اسم المستخدم أو كلمة السر غلط';}}
+function logout(){isMainVisible=false;currentUser=null;document.getElementById('mainPage').style.display='none';document.getElementById('login').style.display='block';try{history.pushState({page:'login'},'',location.href);}catch(e){}}
+window.onload=function(){let su=localStorage.getItem('savedUser');let sp=localStorage.getItem('savedPass');if(su)document.getElementById('user').value=su;if(sp)document.getElementById('pass').value=sp;try{history.replaceState({page:'login'},'',location.href);}catch(e){}initStatSelectors();refreshUserDatalist();startCloud();};
+window.addEventListener('popstate', function(e){let st=e.state;if(st && st.select){selectedNums.clear();updateSelectedUI();return;}if(st && st.page=='main'){isMainVisible=true;currentTab=st.tab;showTabInternal(st.tab);return;}if(!st || st.page=='login'){isMainVisible=false;currentTab=1;document.getElementById('mainPage').style.display='none';document.getElementById('login').style.display='block';return;}});
+function showTabInternal(n){if(n==2 && !hasPerm('table')) return;if(n==3 && !hasPerm('stats')) return;document.getElementById('box1').style.display=n==1?'block':'none';document.getElementById('box2').style.display=n==2?'block':'none';document.getElementById('box3').style.display=n==3?'block':'none';document.getElementById('tab1').className=n==1?'active':'';document.getElementById('tab2').className=n==2?'active':'';document.getElementById('tab3').className=n==3?'active':'';if(n==3)renderStats();}
+function showTab(n){if(n==3 && currentTab==1){try{history.pushState({page:'main',tab:2},'',location.href);}catch(e){}}if(n!=currentTab){try{history.pushState({page:'main',tab:n},'',location.href);}catch(e){}}currentTab=n;showTabInternal(n);}
+function getData(){if(cloudCases) return cloudCases;return JSON.parse(localStorage.getItem('cases')||'[]');}
+function getCustomCols(){if(cloudCols) return cloudCols;return JSON.parse(localStorage.getItem('customCols')||'[]');}
+function setCustomCols(c){cloudCols=c;persistCols();}
+function setNextNum(){let d=getData();let max=0;d.forEach(x=>{let n=parseInt(x.num);if(!isNaN(n)&&n>max)max=n;});document.getElementById('num').value=max+1;}
+function calc14(){let v=document.getElementById('date').value;if(!v)return;let d=new Date(v);d.setDate(d.getDate()+14);document.getElementById('proc').value=d.toISOString().slice(0,10);}
+function calcProcFrom(dateStr){if(!dateStr)return '';let d=new Date(dateStr);d.setDate(d.getDate()+14);return d.toISOString().slice(0,10);}
+function showSaveMsg(txt){let el=document.getElementById('saveMsg');el.innerText=txt;setTimeout(()=>{el.innerText='';},2000);}
+function fillForm(f){document.getElementById('num').value=f.num;document.getElementById('date').value=f.date||'';document.getElementById('p1').value=f.p1||'';document.getElementById('p2').value=f.p2||'';document.getElementById('type').value=f.type||'';document.getElementById('subject').value=f.subject||'';document.getElementById('attend').value=f.attend||'';document.getElementById('proc').value=f.proc||'';document.getElementById('result').value=f.result||'';document.getElementById('notes').value=f.notes||'';document.getElementById('sentDate').value=f.sentDate||'';document.getElementById('caseNum').value=f.caseNum||'';}
+function clearNumInputs(){document.getElementById('editNum').value='';document.getElementById('delNum').value='';document.getElementById('editMsg').innerText='';document.getElementById('delMsg').innerText='';}
+function saveData(){if(!hasPerm('add') && !hasPerm('edit')){showSaveMsg('ماعندكش صلاحية الحفظ');return;}if(editModeNum && !hasPerm('edit')){showSaveMsg('ماعندكش صلاحية التعديل');return;}if(!editModeNum && !hasPerm('add')){showSaveMsg('ماعندكش صلاحية الإدخال');return;}let d=[...getData()];let obj={num:document.getElementById('num').value,date:document.getElementById('date').value,p1:document.getElementById('p1').value,p2:document.getElementById('p2').value,type:document.getElementById('type').value,subject:document.getElementById('subject').value,attend:document.getElementById('attend').value,proc:document.getElementById('proc').value,result:document.getElementById('result').value,notes:document.getElementById('notes').value,sentDate:document.getElementById('sentDate').value,caseNum:document.getElementById('caseNum').value,custom:{}};if(!obj.p1){showSaveMsg('اكتب الطرف الأول');return;}if(editModeNum){let idx=d.findIndex(x=>String(x.num)==String(editModeNum));if(idx!=-1){obj.custom=d[idx].custom||{};d[idx]=obj;cloudCases=d;persistCases();showSaveMsg('تم تعديل رقم '+obj.num+' بنجاح ✅');}editModeNum=null;document.getElementById('saveBtn').innerText='حفظ البيانات';document.getElementById('editBtn').innerText='تعديل';}else{d.push(obj);cloudCases=d;persistCases();showSaveMsg('تم الحفظ بنجاح ✅ رقم '+obj.num);}loadData();newForm();}
+function newForm(){['p1','p2','subject','caseNum'].forEach(id=>document.getElementById(id).value='');['date','proc','sentDate'].forEach(id=>document.getElementById(id).value='');document.getElementById('type').value='';document.getElementById('attend').value='';document.getElementById('result').value='';document.getElementById('notes').value='';editModeNum=null;document.getElementById('saveBtn').innerText='حفظ البيانات';document.getElementById('editBtn').innerText='تعديل';setNextNum();clearNumInputs();closePopups();}
+function closePopups(){document.getElementById('editBox').style.display='none';document.getElementById('deleteBox').style.display='none';}
+function handleEditBtn(){if(!hasPerm('edit')){showSaveMsg('ماعندكش صلاحية التعديل');return;}if(editModeNum){saveData();return;}openEdit();}
+function openEdit(){closePopups();document.getElementById('editBox').style.display='block';document.getElementById('editNum').focus();}
+function cancelEdit(){editModeNum=null;document.getElementById('saveBtn').innerText='حفظ البيانات';document.getElementById('editBtn').innerText='تعديل';clearNumInputs();closePopups();newForm();document.getElementById('saveMsg').innerText='';}
+function loadForEdit(){let n=document.getElementById('editNum').value.trim();if(!n){document.getElementById('editMsg').innerText='ادخل الرقم المراد تعديله';return;}let f=getData().find(x=>String(x.num)==n);if(!f){document.getElementById('editMsg').innerText='الرقم مش موجود';return;}fillForm(f);editModeNum=n;document.getElementById('saveBtn').innerText='حفظ التعديل';document.getElementById('editBtn').innerText='حفظ التعديل';document.getElementById('editMsg').innerText='تم عرض البيانات - عدلها ودوس حفظ التعديل';closePopups();}
+function openDelete(){if(!hasPerm('del')){showSaveMsg('ماعندكش صلاحية الحذف');return;}closePopups();document.getElementById('deleteBox').style.display='block';document.getElementById('delNum').focus();}
+function cancelDelete(){clearNumInputs();closePopups();newForm();document.getElementById('saveMsg').innerText='';}
+function loadForDelete(){let n=document.getElementById('delNum').value.trim();if(!n){document.getElementById('delMsg').innerText='ادخل الرقم المراد حذفه';return;}let f=getData().find(x=>String(x.num)==n);if(!f){document.getElementById('delMsg').innerText='الرقم مش موجود';return;}fillForm(f);document.getElementById('delMsg').innerText='تم عرض البيانات - لو متأكد دوس تأكيد الحذف';}
+function confirmDelete(){if(!hasPerm('del')) return;let n=document.getElementById('delNum').value.trim();if(!n){document.getElementById('delMsg').innerText='ادخل الرقم المراد حذفه';return;}let d=getData().filter(x=>String(x.num)!=n);cloudCases=d;persistCases();loadData();newForm();showSaveMsg('تم حذف رقم '+n+' ✅');clearNumInputs();}
+function addRow(){if(!hasPerm('addRow')){return;}let d=[...getData()];let max=0;d.forEach(x=>{let n=parseInt(x.num);if(!isNaN(n)&&n>max)max=n;});let newNum=String(max+1);let obj={num:newNum,date:'',p1:'',p2:'',type:'',subject:'',attend:'',proc:'',result:'',notes:'',sentDate:'',caseNum:'',custom:{}};d.push(obj);cloudCases=d;persistCases();document.getElementById('filterName').value='';loadData();showTab(2);let info=document.getElementById('addRowInfo');info.style.display='inline';info.innerText='تم إضافة صف جديد رقم '+newNum;setTimeout(()=>{info.style.display='none';},4000);}
+function openAddCol(){if(!hasPerm('addCol')) return;document.getElementById('newColName').value='';document.getElementById('addColModal').classList.add('show');setTimeout(()=>document.getElementById('newColName').focus(),50);}
+function closeAddCol(){document.getElementById('addColModal').classList.remove('show');}
+function confirmAddCol(){let name=document.getElementById('newColName').value.trim();if(!name){return;}let type=document.getElementById('newColType').value;let cols=[...getCustomCols()];let id='col_'+Date.now();cols.push({id,name,type});setCustomCols(cols);closeAddCol();loadData();}
+function startPress(num){pressTimer=setTimeout(()=>{toggleSelect(num);if(navigator.vibrate) navigator.vibrate(50);},500);}
+function endPress(){if(pressTimer){clearTimeout(pressTimer);pressTimer=null;}}
+function toggleSelect(num){let key=String(num);let wasEmpty=selectedNums.size==0;if(selectedNums.has(key)){selectedNums.delete(key);}else{selectedNums.add(key);}if(wasEmpty && selectedNums.size>0){try{history.pushState({select:true,tab:currentTab},'',location.href);}catch(e){}}updateSelectedUI();}
+function cancelSelection(){if(selectedNums.size>0){selectedNums.clear();updateSelectedUI();try{history.back();}catch(e){}}else{selectedNums.clear();updateSelectedUI();}}
+function updateSelectedUI(){document.querySelectorAll('#tbody tr').forEach(tr=>{let n=tr.dataset.num;if(selectedNums.has(String(n))){tr.classList.add('selectedRow');}else{tr.classList.remove('selectedRow');}});let info=document.getElementById('selectedInfo');let btn=document.getElementById('cancelSelectBtn');if(selectedNums.size>0){info.style.display='inline';info.innerText='تم تحديد '+selectedNums.size+' صف';btn.style.display='inline-block';}else{info.style.display='none';btn.style.display='none';}}
+function deleteSelected(){if(!hasPerm('del')) return;if(selectedNums.size==0){return;}let d=getData().filter(x=>!selectedNums.has(String(x.num)));cloudCases=d;persistCases();selectedNums.clear();loadData();}
+function getMonthlySerial(all, row){if(!row.date) return '';let key=row.date.slice(0,7);let same=all.filter(x=>x.date && x.date.slice(0,7)==key).sort((a,b)=>parseInt(a.num)-parseInt(b.num));let idx=same.findIndex(x=>String(x.num)==String(row.num));return idx+1;}
+function getRowClass(r){if(r.sentDate) return 'row-brown';let v=r.notes || r.result || '';if(v=='حفظ') return 'row-blue';if(v=='صلح') return 'row-green';if(v=='مؤجل') return 'row-red';return '';}
+function esc(s){return String(s||'').replace(/"/g,'&quot;');}
+function loadData(){let all=getData();let cols=getCustomCols();let f=document.getElementById('filterName').value.trim();let d=[...all];if(f) d=d.filter(x=>String(x.num).includes(f)||(x.p1||'').includes(f)||(x.p2||'').includes(f)||(x.subject||'').includes(f)||(x.caseNum||'').includes(f));d.sort((a,b)=>parseInt(a.num)-parseInt(b.num));let heads=['مسلسل شهري','رقم الطلب','تاريخ القيد','الطرف الأول','الطرف الثاني','نوع النزاع','موضوع النزاع','الحضور','الإجراءات','ما تم في النزاع','الملاحظات','تم الإرسال للمحكمة لجلسة','رقم القضية'];let hHtml=heads.map(h=>`<th>${h}</th>`).join('')+cols.map(c=>`<th>${c.name}</th>`).join('');document.getElementById('theadRow').innerHTML=hHtml;let tb=document.getElementById('tbody');tb.innerHTML='';d.forEach(r=>{let serial=getMonthlySerial(all,r);let cls=getRowClass(r);if(selectedNums.has(String(r.num))) cls+=' selectedRow';let typeOpts='<option value=""></option>'+TYPES.map(t=>`<option ${r.type==t?'selected':''}>${t}</option>`).join('');let customHtml=cols.map(c=>{let v=(r.custom||{})[c.id]||'';if(c.type=='date') return `<td><input type="text" readonly value="${v}" placeholder="دوس لاختيار التاريخ" onclick="openCell('${r.num}','${c.id}','${c.name}','date',true,'${c.id}')"></td>`;if(c.type=='select') return `<td><select onchange="updateCustom('${r.num}','${c.id}',this.value)"><option value=""></option><option ${v=='حفظ'?'selected':''}>حفظ</option><option ${v=='صلح'?'selected':''}>صلح</option><option ${v=='مؤجل'?'selected':''}>مؤجل</option></select></td>`;return `<td><input value="${esc(v)}" onclick="openCell('${r.num}','${c.id}','${c.name}','textarea',true,'${c.id}')" onchange="updateCustom('${r.num}','${c.id}',this.value)"></td>`;}).join('');tb.innerHTML+=`<tr class="${cls}" data-num="${r.num}"><td class="firstCell" onmousedown="startPress('${r.num}')" onmouseup="endPress()" onmouseleave="endPress()" ontouchstart="startPress('${r.num}')" ontouchend="endPress()" onclick="if(selectedNums.size>0) toggleSelect('${r.num}')"><b>${serial}</b></td><td>${r.num}</td><td><input type="text" readonly value="${r.date||''}" placeholder="دوس لاختيار التاريخ" onclick="openCell('${r.num}','date','تاريخ القيد','date')"></td><td><input value="${esc(r.p1)}" onclick="openCell('${r.num}','p1','الطرف الأول','text')" onchange="updateField('${r.num}','p1',this.value)"></td><td><input value="${esc(r.p2)}" onclick="openCell('${r.num}','p2','الطرف الثاني','text')" onchange="updateField('${r.num}','p2',this.value)"></td><td><select onchange="updateField('${r.num}','type',this.value)">${typeOpts}</select></td><td><textarea onclick="openCell('${r.num}','subject','موضوع النزاع','textarea')" onchange="updateField('${r.num}','subject',this.value)">${esc(r.subject)}</textarea></td><td><select onchange="updateField('${r.num}','attend',this.value)"><option value=""></option><option ${r.attend=='وكيل'?'selected':''}>وكيل</option><option ${r.attend=='بشخصه'?'selected':''}>بشخصه</option></select></td><td><input type="text" readonly value="${r.proc||''}"></td><td><select onchange="updateField('${r.num}','result',this.value)"><option value=""></option><option ${r.result=='حفظ'?'selected':''}>حفظ</option><option ${r.result=='صلح'?'selected':''}>صلح</option><option ${r.result=='مؤجل'?'selected':''}>مؤجل</option></select></td><td><select onchange="updateField('${r.num}','notes',this.value)"><option value=""></option><option ${r.notes=='حفظ'?'selected':''}>حفظ</option><option ${r.notes=='صلح'?'selected':''}>صلح</option></select></td><td><input type="text" readonly value="${r.sentDate||''}" placeholder="دوس لاختيار التاريخ" onclick="openCell('${r.num}','sentDate','تم الإرسال للمحكمة لجلسة','date')"></td><td><input value="${esc(r.caseNum)}" onclick="openCell('${r.num}','caseNum','رقم القضية','text')" onchange="updateField('${r.num}','caseNum',this.value)"></td>${customHtml}</tr>`;});updateSelectedUI();}
+function updateField(num, field, value){let d=[...getData()];let idx=d.findIndex(x=>String(x.num)==String(num));if(idx==-1)return;if((field=='p1'||field=='p2'||field=='type'||field=='subject'||field=='attend') && !hasPerm('edit')) return;d[idx][field]=value;if(field=='date'){d[idx].proc=calcProcFrom(value);}cloudCases=d;persistCases();loadData();}
+function updateCustom(num, colId, value){let d=[...getData()];let idx=d.findIndex(x=>String(x.num)==String(num));if(idx==-1)return;if(!d[idx].custom) d[idx].custom={};d[idx].custom[colId]=value;cloudCases=d;persistCases();loadData();}
+function openCell(num, field, title, kind, isCustom=false, colId=''){let d=getData();let r=d.find(x=>String(x.num)==String(num));if(!r)return;curCell={num,field,title,kind,isCustom,colId};document.getElementById('cellTitle').innerText=title+' - طلب رقم '+num;let wrap=document.getElementById('cellInputWrap');let val=isCustom?((r.custom||{})[colId]||''):(r[field]||'');if(kind=='textarea'){wrap.innerHTML=`<textarea id="cellInput">${esc(val)}</textarea>`;}else if(kind=='date'){wrap.innerHTML=`<input id="cellInput" type="date" value="${val}">`;}else{wrap.innerHTML=`<input id="cellInput" value="${esc(val)}">`;}document.getElementById('cellModal').classList.add('show');setTimeout(()=>document.getElementById('cellInput').focus(),50);}
+function saveCell(){let v=document.getElementById('cellInput').value;if(curCell.isCustom){updateCustom(curCell.num, curCell.colId, v);}else{updateField(curCell.num, curCell.field, v);}closeCell();}
+function closeCell(){document.getElementById('cellModal').classList.remove('show');}
+function searchLive(){let q=document.getElementById('searchNameInput').value.trim();document.getElementById('filterName').value=q;loadData();if(!q)return;let f=getData().find(x=>String(x.num)==q);if(f) fillForm(f);}
+function goSearchName(){if(!hasPerm('table')) return;showTab(2);document.getElementById('filterName').focus();}
+function initStatSelectors(){let mSel=document.getElementById('statMonth');let ySel=document.getElementById('statYear');let months=['','يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];if(mSel.options.length==0){for(let i=1;i<=12;i++){let o=document.createElement('option');o.value=String(i).padStart(2,'0');o.text=months[i];mSel.appendChild(o);}}if(ySel.options.length==0){let yearsSet=new Set();for(let y=2020;y<=2035;y++){yearsSet.add(String(y));}let d=getData();d.forEach(x=>{if(x.date){yearsSet.add(x.date.slice(0,4));}});let years=[...yearsSet].sort().reverse();years.forEach(y=>{let o=document.createElement('option');o.value=y;o.text=y;ySel.appendChild(o);});}let now=new Date();mSel.value=String(now.getMonth()+1).padStart(2,'0');ySel.value=String(now.getFullYear());}
+function prevMonthKey(ym){let y=parseInt(ym.slice(0,4));let m=parseInt(ym.slice(5,7));m--;if(m==0){m=12;y--;}return String(y)+'-'+String(m).padStart(2,'0');}
+function normType(t){if(!t) return '';if(t=='الرؤيه') return 'الرؤية';return t;}
+function isSulh(r){return r.result=='صلح' || (r.result=='مؤجل' && r.notes=='صلح') || r.notes=='صلح';}
+function renderStats(){let m=document.getElementById('statMonth').value;let y=document.getElementById('statYear').value;if(!m || !y) return;let curKey=y+'-'+m;let prevKey=prevMonthKey(curKey);let all=getData();let cur=all.filter(x=>x.date && x.date.slice(0,7)==curKey);let prev=all.filter(x=>x.date && x.date.slice(0,7)==prevKey);let newCount=cur.length;document.getElementById('statNewCount').innerText=newCount;let prevAllPostponed=prev.filter(x=>x.result=='مؤجل');let s1=cur.filter(x=>x.attend=='بشخصه').length + prevAllPostponed.filter(x=>x.attend=='بشخصه').length;let s2=cur.filter(x=>x.attend=='وكيل').length + prevAllPostponed.filter(x=>x.attend=='وكيل').length;let s3=cur.filter(x=>isSulh(x) && x.attend=='وكيل').length + prev.filter(x=>x.result=='مؤجل' && x.notes=='صلح' && x.attend=='وكيل').length;let s4=cur.filter(x=>isSulh(x) && x.attend=='بشخصه').length + prev.filter(x=>x.result=='مؤجل' && x.notes=='صلح' && x.attend=='بشخصه').length;document.getElementById('s1').innerText=s1;document.getElementById('s2').innerText=s2;document.getElementById('s3').innerText=s3;document.getElementById('s4').innerText=s4;let sulhByType=TYPES_STAT.map(t=>{let c=cur.filter(x=>isSulh(x) && normType(x.type)==t).length;let p=prev.filter(x=>x.result=='مؤجل' && x.notes=='صلح' && normType(x.type)==t).length;return c+p;});sulhByType.forEach((v,i)=>{let el=document.getElementById('sulh-'+i);if(el) el.innerText=v;});let prevPostponed=prev.filter(x=>x.result=='مؤجل' && (!x.notes || x.notes==''));let prevPostponedSulh=prev.filter(x=>x.result=='مؤجل' && x.notes=='صلح');let prevPostponedHifz=prev.filter(x=>x.result=='مؤجل' && x.notes=='حفظ');let muqaddam=cur.length + prevPostponed.length + prevPostponedSulh.length + prevPostponedHifz.length;let muajjal=cur.filter(x=>x.result=='مؤجل').length;let sulhCur=cur.filter(x=>x.result=='صلح').length;let sulhTotal=sulhCur + prevPostponedSulh.length;let hifzCur=cur.filter(x=>x.result=='حفظ').length;let hifzTotal=hifzCur + prevPostponedHifz.length;let fasl=sulhTotal + hifzTotal;let typeCounts=TYPES_STAT.map(t=>{let c=cur.filter(x=>normType(x.type)==t).length;let p=prevAllPostponed.filter(x=>normType(x.type)==t).length;return c+p;});let row=document.getElementById('statRow');row.innerHTML=`<td>${muqaddam}</td><td>${muajjal}</td><td>${fasl}</td><td>${sulhTotal}</td><td>${sulhTotal}</td><td>${hifzTotal}</td><td>100%</td><td>100%</td>`+typeCounts.map(c=>`<td>${c}</td>`).join('');}
+</script>
+</body>
+</html>
