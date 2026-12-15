@@ -182,26 +182,124 @@ td.firstCell{cursor:pointer;font-weight:bold;min-width:55px;touch-action:none}
 const firebaseConfig={apiKey:"AIzaSyBCUjuVKTQEN3CDFRZIQ8z1pq8ROB6cP5o",authDomain:"tasweya-cb4cb.firebaseapp.com",databaseURL:"https://tasweya-cb4cb-default-rtdb.firebaseio.com",projectId:"tasweya-cb4cb",storageBucket:"tasweya-cb4cb.firebasestorage.app",messagingSenderId:"320997149395",appId:"1:320997149395:web:6e558f2ffc0c0d7a256226",measurementId:"G-71YRLLTY16"};
 let db=null;try{firebase.initializeApp(firebaseConfig);db=firebase.database();}catch(e){}
 let cloudCases=null,cloudUsers=null,cloudCols=null,cloudReady=false;
-function persistCases(){localStorage.setItem('cases',JSON.stringify(getData()));if(db) db.ref('tasweya/cases').set(getData());}
-function persistUsers(){localStorage.setItem('appUsers',JSON.stringify(getUsers()));if(db) db.ref('tasweya/users').set(getUsers());}
-function persistCols(){localStorage.setItem('customCols',JSON.stringify(getCustomCols()));if(db) db.ref('tasweya/customCols').set(getCustomCols());}
+let cloudStarted=false,cloudStartPromise=null,cloudError=null;
+function normalizeCloudArray(value){
+ if(Array.isArray(value)) return value;
+ if(value && typeof value==='object') return Object.values(value);
+ return null;
+}
+function setSyncStatus(message, isError=false){
+ const el=document.getElementById('syncStatus');
+ if(el){el.innerText=message;el.style.background=isError?'#FADBD8':'#D5F5E3';el.style.color=isError?'#6B0000':'#0B3D1A';}
+}
+function persistCases(){
+ const data=getData();
+ localStorage.setItem('cases',JSON.stringify(data));
+ if(db && cloudReady) db.ref('tasweya/cases').set(data).catch(e=>{cloudError=e;setSyncStatus('⚠️ تعذر حفظ البيانات على السحابة - البيانات المحلية محفوظة',true);});
+}
+function persistUsers(){
+ const users=getUsers();
+ localStorage.setItem('appUsers',JSON.stringify(users));
+ if(db && cloudReady) db.ref('tasweya/users').set(users).catch(e=>{cloudError=e;setSyncStatus('⚠️ تعذر حفظ الموظفين على السحابة - احتفظ بنسخة احتياطية',true);});
+}
+function persistCols(){
+ const cols=getCustomCols();
+ localStorage.setItem('customCols',JSON.stringify(cols));
+ if(db && cloudReady) db.ref('tasweya/customCols').set(cols).catch(e=>{cloudError=e;setSyncStatus('⚠️ تعذر حفظ الأعمدة على السحابة',true);});
+}
 function startCloud(){
-if(!db){document.getElementById('syncStatus').innerText='⚠️ شغال على الموبايل بس - مش مربوط';return;}
-db.ref('tasweya').on('value',snap=>{
-let v=snap.val()||{};
-if(v.cases) {cloudCases=v.cases;localStorage.setItem('cases',JSON.stringify(v.cases));}
-if(v.users) {cloudUsers=v.users;localStorage.setItem('appUsers',JSON.stringify(v.users));}
-if(v.customCols) {cloudCols=v.customCols;localStorage.setItem('customCols',JSON.stringify(v.customCols));}
-cloudReady=true;
-document.getElementById('syncStatus').innerText='✅ متصل - البيانات بتتحدث تلقائي عند الكل';
-if(isMainVisible){loadData();setNextNum();refreshUserDatalist();applyPerms();}
-});
+ if(cloudStarted) return cloudStartPromise || Promise.resolve(cloudReady);
+ cloudStarted=true;
+ cloudStartPromise=new Promise(resolve=>{
+  let settled=false;
+  const finish=value=>{if(!settled){settled=true;resolve(value);}};
+  if(!db){
+   cloudError=new Error('Firebase غير متاح');
+   setSyncStatus('⚠️ غير متصل بالسحابة - سيتم استخدام النسخة المحفوظة على هذا الجهاز',true);
+   finish(false);return;
+  }
+  setSyncStatus('🔄 جاري تحميل بيانات المكتب من قاعدة البيانات...');
+  const ref=db.ref('tasweya');
+  const timeout=setTimeout(()=>{
+   if(!cloudReady){
+    setSyncStatus('⚠️ الاتصال بالسحابة تأخر - جاري استخدام البيانات المحفوظة على هذا الجهاز',true);
+    finish(false);
+   }
+  },10000);
+  ref.on('value',snap=>{
+   const v=snap.val();
+   const users=normalizeCloudArray(v && v.users);
+   const cases=normalizeCloudArray(v && v.cases);
+   const cols=normalizeCloudArray(v && v.customCols);
+
+   if(users!==null){
+    cloudUsers=users;
+    localStorage.setItem('appUsers',JSON.stringify(users));
+   }
+   if(cases!==null){
+    cloudCases=cases;
+    localStorage.setItem('cases',JSON.stringify(cases));
+   }
+   if(cols!==null){
+    cloudCols=cols;
+    localStorage.setItem('customCols',JSON.stringify(cols));
+   }
+
+   cloudReady=true;
+   cloudError=null;
+   clearTimeout(timeout);
+   setSyncStatus('✅ متصل - بيانات الموظفين والطلبات محفوظة على السحابة');
+
+   // أول تشغيل فقط: إنشاء المدير الافتراضي إذا كانت قاعدة المكتب فارغة تماماً.
+   if(v===null && users===null){
+    let seed=JSON.parse(localStorage.getItem('appUsers')||'null');
+    if(!Array.isArray(seed) || seed.length===0){
+     seed=[{user:'Mohamed Khalil',pass:'231088',isAdmin:true,perms:{add:true,edit:true,del:true,table:true,addRow:true,addCol:true,stats:true}}];
+    }
+    cloudUsers=seed;
+    localStorage.setItem('appUsers',JSON.stringify(seed));
+    db.ref('tasweya/users').transaction(current=>current===null?seed:undefined)
+     .then(result=>{
+      const finalUsers=normalizeCloudArray(result.snapshot.val());
+      if(finalUsers!==null){cloudUsers=finalUsers;localStorage.setItem('appUsers',JSON.stringify(finalUsers));}
+      refreshUserDatalist();
+      if(isMainVisible) applyPerms();
+     })
+     .catch(e=>{cloudError=e;setSyncStatus('⚠️ تعذر تهيئة حساب المدير على السحابة',true);});
+   }
+
+   refreshUserDatalist();
+   if(isMainVisible){
+    // حدّث جلسة المستخدم من النسخة السحابية بعد وصولها.
+    const latest=(cloudUsers||[]).find(x=>currentUser && x.user===currentUser.user);
+    if(latest) currentUser=latest;
+    loadData();setNextNum();applyPerms();
+    if(currentTab===3) renderStats();
+   }
+   finish(true);
+  },error=>{
+   cloudError=error;
+   clearTimeout(timeout);
+   setSyncStatus('⚠️ فشل الاتصال بقاعدة البيانات: '+(error.message||'تحقق من اتصال الإنترنت وقواعد Firebase'),true);
+   finish(false);
+  });
+ });
+ return cloudStartPromise;
 }
 let show=false, editModeNum=null, curCell={num:'',field:'',title:'',kind:'',isCustom:false,colId:''};
 let selectedNums=new Set();let pressTimer=null;let currentTab=1;let isMainVisible=false;let currentUser=null;
 const TYPES=["النفقات والاجور","التطليق","الخلع","الحضانة والحفظ والضم","الرؤيه","الطاعة والاعتراض عليها","اثبات زواج","اثبات طلاق","الحبس","المتعة","المهر والجهاز","التوثيق","دعاوى اخرى"];
 const TYPES_STAT=["النفقات والاجور","التطليق","الخلع","الحضانة والحفظ والضم","الرؤية","الطاعة والاعتراض عليها","اثبات زواج","اثبات طلاق","الحبس","المتعة","المهر والجهاز","التوثيق","دعاوى اخرى"];
-function getUsers(){if(cloudUsers) return cloudUsers;let u=JSON.parse(localStorage.getItem('appUsers')||'null');if(!u){u=[{user:'Mohamed Khalil',pass:'231088',isAdmin:true,perms:{add:true,edit:true,del:true,table:true,addRow:true,addCol:true,stats:true}}];localStorage.setItem('appUsers',JSON.stringify(u));if(db) db.ref('tasweya/users').set(u);}return u;}
+function getUsers(){
+ if(Array.isArray(cloudUsers)) return cloudUsers;
+ let u=JSON.parse(localStorage.getItem('appUsers')||'null');
+ if(!Array.isArray(u) || u.length===0){
+  u=[{user:'Mohamed Khalil',pass:'231088',isAdmin:true,perms:{add:true,edit:true,del:true,table:true,addRow:true,addCol:true,stats:true}}];
+  localStorage.setItem('appUsers',JSON.stringify(u));
+ }
+ // لا تكتب أي بيانات افتراضية إلى Firebase قبل اكتمال قراءة قاعدة البيانات.
+ return u;
+}
 function saveUsers(u){cloudUsers=u;persistUsers();}
 function refreshUserDatalist(){let dl=document.getElementById('usersList');dl.innerHTML='';getUsers().forEach(u=>{let o=document.createElement('option');o.value=u.user;dl.appendChild(o);});}
 function hasPerm(k){if(!currentUser) return false;if(currentUser.isAdmin) return true;return !!(currentUser.perms && currentUser.perms[k]);}
@@ -212,7 +310,7 @@ function renderUsersList(){let box=document.getElementById('usersListBox');let u
 function addUser(){let name=document.getElementById('newUserName').value.trim();let pass=document.getElementById('newUserPass').value.trim();if(!name || !pass){document.getElementById('addUserMsg').innerText='اكتب اسم المستخدم وكلمة السر';return;}let users=getUsers();if(users.some(u=>u.user==name)){document.getElementById('addUserMsg').innerText='الاسم ده موجود قبل كده';return;}let isAdmin=document.getElementById('newUserIsAdmin').checked;let perms={add:document.getElementById('perm_add').checked,edit:document.getElementById('perm_edit').checked,del:document.getElementById('perm_del').checked,table:document.getElementById('perm_table').checked,addRow:document.getElementById('perm_addRow').checked,addCol:document.getElementById('perm_addCol').checked,stats:document.getElementById('perm_stats').checked};if(isAdmin) perms={add:true,edit:true,del:true,table:true,addRow:true,addCol:true,stats:true};users.push({user:name,pass:pass,isAdmin:isAdmin,perms:perms});saveUsers(users);refreshUserDatalist();renderUsersList();document.getElementById('addUserMsg').innerText='تم إضافة '+name+' بنجاح ✅';document.getElementById('newUserName').value='';document.getElementById('newUserPass').value='';}
 function deleteUser(idx){let users=getUsers();if(users[idx].user=='Mohamed Khalil') return;users.splice(idx,1);saveUsers(users);refreshUserDatalist();renderUsersList();}
 function togglePass(){let p=document.getElementById('pass');show=!show;p.type=show?'text':'password';}
-function login(){let u=document.getElementById('user').value.trim();let p=document.getElementById('pass').value.trim();let found=getUsers().find(x=>x.user==u && x.pass==p);if(found){currentUser=found;if(document.getElementById('remember').checked){localStorage.setItem('savedUser',u);localStorage.setItem('savedPass',p);}else{localStorage.removeItem('savedUser');localStorage.removeItem('savedPass');}document.getElementById('login').style.display='none';document.getElementById('mainPage').style.display='block';isMainVisible=true;currentTab=1;showTabInternal(1);loadData();setNextNum();initStatSelectors();applyPerms();startCloud();try{history.pushState({page:'main',tab:1},'',location.href);}catch(e){}}else{document.getElementById('msg').innerText='اسم المستخدم أو كلمة السر غلط';}}
+async function login(){let btn=document.querySelector('#login button[type=submit]');if(btn)btn.disabled=true;await startCloud();let u=document.getElementById('user').value.trim();let p=document.getElementById('pass').value.trim();let found=getUsers().find(x=>x.user==u && x.pass==p);if(btn)btn.disabled=false;if(found){currentUser=found;if(document.getElementById('remember').checked){localStorage.setItem('savedUser',u);localStorage.setItem('savedPass',p);}else{localStorage.removeItem('savedUser');localStorage.removeItem('savedPass');}document.getElementById('login').style.display='none';document.getElementById('mainPage').style.display='block';isMainVisible=true;currentTab=1;showTabInternal(1);loadData();setNextNum();initStatSelectors();applyPerms();startCloud();try{history.pushState({page:'main',tab:1},'',location.href);}catch(e){}}else{document.getElementById('msg').innerText='اسم المستخدم أو كلمة السر غلط';}}
 function logout(){isMainVisible=false;currentUser=null;document.getElementById('mainPage').style.display='none';document.getElementById('login').style.display='block';try{history.pushState({page:'login'},'',location.href);}catch(e){}}
 window.onload=function(){let su=localStorage.getItem('savedUser');let sp=localStorage.getItem('savedPass');if(su)document.getElementById('user').value=su;if(sp)document.getElementById('pass').value=sp;try{history.replaceState({page:'login'},'',location.href);}catch(e){}initStatSelectors();refreshUserDatalist();startCloud();};
 window.addEventListener('popstate', function(e){let st=e.state;if(st && st.select){selectedNums.clear();updateSelectedUI();return;}if(st && st.page=='main'){isMainVisible=true;currentTab=st.tab;showTabInternal(st.tab);return;}if(!st || st.page=='login'){isMainVisible=false;currentTab=1;document.getElementById('mainPage').style.display='none';document.getElementById('login').style.display='block';return;}});
